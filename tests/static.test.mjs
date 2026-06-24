@@ -6,6 +6,17 @@ const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const css = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8');
 const app = await readFile(new URL('../src/app.js', import.meta.url), 'utf8');
 
+function cssBlock(selector) {
+  const escapedSelector = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const match = css.match(new RegExp(`${escapedSelector}\\s*{([^}]*)}`));
+  assert.ok(match, `missing ${selector} CSS block`);
+  return match[1];
+}
+
+function assertDeclaration(block, property, value) {
+  assert.match(block, new RegExp(`${property}\\s*:\\s*${value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*(?:;|$)`));
+}
+
 test('index includes Chinese metadata and title', () => {
   assert.match(html, /<html lang="zh-CN">/);
   assert.match(
@@ -65,9 +76,18 @@ test('index loads stylesheet and module script', () => {
 });
 
 test('reveal styles keep scaffold visible until motion is initialized', () => {
-  assert.match(css, /\.reveal\s*{\s*opacity:\s*1;\s*transform:\s*none;/);
-  assert.match(css, /\.motion-ready\s+\.reveal\s*{\s*opacity:\s*0;/);
-  assert.match(css, /\.motion-ready\s+\.reveal\.is-visible\s*{\s*opacity:\s*1;/);
+  const reveal = cssBlock('.reveal');
+  assertDeclaration(reveal, 'opacity', '1');
+  assertDeclaration(reveal, 'transform', 'none');
+
+  const motionReadyReveal = cssBlock('.motion-ready .reveal');
+  assertDeclaration(motionReadyReveal, 'opacity', '0');
+  assertDeclaration(motionReadyReveal, 'transform', 'translateY(24px)');
+  assert.match(motionReadyReveal, /transition\s*:/);
+
+  const visibleReveal = cssBlock('.motion-ready .reveal.is-visible');
+  assertDeclaration(visibleReveal, 'opacity', '1');
+  assertDeclaration(visibleReveal, 'transform', 'translateY(0)');
 });
 
 test('stylesheet includes responsive and reduced motion contracts', () => {
@@ -81,7 +101,7 @@ test('stylesheet includes responsive and reduced motion contracts', () => {
 });
 
 test('app bootstrap logs portfolio load message', () => {
-  assert.equal(app.trim(), "console.log('Huang Jiayi portfolio app loaded');");
+  assert.match(app, /console\.log\('Huang Jiayi portfolio app loaded'\);/);
 });
 
 test('asset placeholder files exist', async () => {
