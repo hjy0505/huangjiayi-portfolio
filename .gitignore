@@ -1,5 +1,6 @@
 # Local brainstorm previews
 .superpowers/
+.worktrees/
 
 # Office temporary lock files
 ~$*
