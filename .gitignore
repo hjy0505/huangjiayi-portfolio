@@ -1,0 +1,25 @@
+# Local brainstorm previews
+.superpowers/
+
+# Office temporary lock files
+~$*
+
+# Large editable source files
+*.ai
+*.psd
+*.sketch
+
+# Large presentation/source exports kept outside git until optimized for web
+*.pptx
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Dependency/build outputs for future website work
+node_modules/
+dist/
+build/
+.netlify/
+.env
+.env.*
