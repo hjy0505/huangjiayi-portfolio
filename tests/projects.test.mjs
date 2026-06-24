@@ -25,12 +25,12 @@ test('categories include all required portfolio sections', () => {
 });
 
 test('documents expose portfolio and resume links', () => {
-  assert.equal(documents.portfolio.label, '作品集 PDF');
+  assert.equal(documents.portfolio.label, '在线查看作品集');
   assert.match(documents.portfolio.href, /^public\/assets\/documents\/.+\.pdf$/);
-  assert.equal(documents.portfolio.description, '下载完整作品集 PDF');
-  assert.equal(documents.resume.label, '简历 PDF');
+  assert.equal(documents.portfolio.description, '在线查看完整作品集 PDF');
+  assert.equal(documents.resume.label, '在线查看简历');
   assert.match(documents.resume.href, /^public\/assets\/documents\/.+\.pdf$/);
-  assert.equal(documents.resume.description, '下载品牌视觉设计实习简历');
+  assert.equal(documents.resume.description, '在线查看品牌视觉设计实习简历 PDF');
 });
 
 test('projects include the exact required project ids in order', () => {

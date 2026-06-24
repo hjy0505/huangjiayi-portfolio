@@ -9,14 +9,14 @@ export const categories = [
 
 export const documents = {
   portfolio: {
-    label: '作品集 PDF',
+    label: '在线查看作品集',
     href: 'public/assets/documents/portfolio.pdf',
-    description: '下载完整作品集 PDF',
+    description: '在线查看完整作品集 PDF',
   },
   resume: {
-    label: '简历 PDF',
+    label: '在线查看简历',
     href: 'public/assets/documents/resume.pdf',
-    description: '下载品牌视觉设计实习简历',
+    description: '在线查看品牌视觉设计实习简历 PDF',
   },
 };
 

@@ -145,3 +145,9 @@ test('index has SEO-critical metadata', () => {
   assert.match(html, /name="description"/);
   assert.match(html, /lang="zh-CN"/);
 });
+
+test('document links open PDFs online instead of downloading', () => {
+  assert.doesNotMatch(app, /link\.download/);
+  assert.match(app, /link\.target = '_blank'/);
+  assert.match(app, /link\.rel = 'noopener noreferrer'/);
+});

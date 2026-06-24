@@ -144,7 +144,8 @@ function renderDownloads() {
       const link = document.createElement('a');
       link.className = 'button primary';
       link.href = documentLink.href;
-      link.download = '';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
       link.textContent = documentLink.label;
       link.setAttribute('aria-label', documentLink.description);
       return link;
