@@ -3,6 +3,16 @@ import assert from 'node:assert/strict';
 import { getProjectById, getProjectsByCategory } from '../src/app.js';
 import { categories, documents, projects, skills } from '../src/data/projects.js';
 
+const requiredProjectIds = [
+  'fanzai-coffee',
+  'qingyun',
+  'three-squirrels',
+  'poster-series',
+  'ai-visual-practice',
+  'wahaha-h5',
+  'drawing-coursework',
+];
+
 test('categories include all required portfolio sections', () => {
   assert.deepEqual(categories.map((category) => category.id), [
     'all',
@@ -17,8 +27,14 @@ test('categories include all required portfolio sections', () => {
 test('documents expose portfolio and resume links', () => {
   assert.equal(documents.portfolio.label, '作品集 PDF');
   assert.match(documents.portfolio.href, /^public\/assets\/documents\/.+\.pdf$/);
+  assert.equal(documents.portfolio.description, '下载完整作品集 PDF');
   assert.equal(documents.resume.label, '简历 PDF');
   assert.match(documents.resume.href, /^public\/assets\/documents\/.+\.pdf$/);
+  assert.equal(documents.resume.description, '下载品牌视觉设计实习简历');
+});
+
+test('projects include the exact required project ids in order', () => {
+  assert.deepEqual(projects.map((project) => project.id), requiredProjectIds);
 });
 
 test('projects have complete interactive detail data', () => {
@@ -56,6 +72,17 @@ test('skills link to existing category ids', () => {
   for (const skill of skills) {
     assert.ok(categoryIds.has(skill.category), `${skill.label} has invalid category`);
   }
+});
+
+test('skills include the exact required label and category map', () => {
+  assert.deepEqual(skills.map((skill) => [skill.label, skill.category]), [
+    ['品牌视觉', 'brand'],
+    ['包装设计', 'brand'],
+    ['海报版式', 'poster'],
+    ['AI 辅助视觉', 'ai'],
+    ['活动视觉', 'h5'],
+    ['手绘基础', 'drawing'],
+  ]);
 });
 
 test('getProjectsByCategory returns a copy for all projects', () => {
