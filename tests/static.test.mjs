@@ -139,3 +139,9 @@ test('asset placeholder files exist', async () => {
   await access(new URL('../public/assets/documents/.gitkeep', import.meta.url));
   await access(new URL('../public/assets/projects/.gitkeep', import.meta.url));
 });
+
+test('index has SEO-critical metadata', () => {
+  assert.match(html, /<title>黄佳怡 \| 品牌视觉设计作品集<\/title>/);
+  assert.match(html, /name="description"/);
+  assert.match(html, /lang="zh-CN"/);
+});
