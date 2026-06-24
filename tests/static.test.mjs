@@ -46,7 +46,7 @@ test('project dialog includes accessible internals', () => {
   assert.match(html, /<dialog id="project-dialog"[^>]*aria-label="项目详情"/);
   assert.match(html, /class="[^"]*\bclose-dialog\b[^"]*"/);
   assert.match(html, /aria-label="关闭项目详情"/);
-  assert.match(html, /id="project-detail"/);
+  assert.match(html, /<article id="project-detail" class="project-detail"><\/article>/);
 });
 
 test('lightbox includes controls and accessible labels', () => {
@@ -68,6 +68,16 @@ test('reveal styles keep scaffold visible until motion is initialized', () => {
   assert.match(css, /\.reveal\s*{\s*opacity:\s*1;\s*transform:\s*none;/);
   assert.match(css, /\.motion-ready\s+\.reveal\s*{\s*opacity:\s*0;/);
   assert.match(css, /\.motion-ready\s+\.reveal\.is-visible\s*{\s*opacity:\s*1;/);
+});
+
+test('stylesheet includes responsive and reduced motion contracts', () => {
+  assert.match(css, /@media \(max-width: 760px\)/);
+  assert.match(css, /@media \(max-width: 760px\)\s*{[\s\S]*?\.site-header\s*{[\s\S]*?flex-direction:\s*column;/);
+  assert.match(css, /@media \(max-width: 760px\)\s*{[\s\S]*?\.hero\s*{[\s\S]*?grid-template-columns:\s*1fr;/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)\s*{[\s\S]*?scroll-behavior:\s*auto;/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)\s*{[\s\S]*?animation-duration:\s*1ms !important;/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)\s*{[\s\S]*?transition-duration:\s*1ms !important;/);
 });
 
 test('app bootstrap logs portfolio load message', () => {
