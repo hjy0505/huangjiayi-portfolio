@@ -12,6 +12,15 @@
 # Large presentation/source exports kept outside git until optimized for web
 *.pptx
 
+# Raw portfolio exports stored at the workspace root.
+# Optimized website assets can still be tracked under public/assets/.
+/*.png
+/*.jpg
+/*.jpeg
+/*.JPG
+/*.pdf
+/*.docx
+
 # System files
 .DS_Store
 Thumbs.db
