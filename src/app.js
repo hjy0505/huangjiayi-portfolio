@@ -9,7 +9,7 @@ export const portfolioState = {
 
 export function getProjectsByCategory(categoryId) {
   if (categoryId === 'all') {
-    return projects;
+    return [...projects];
   }
   return projects.filter((project) => project.category === categoryId);
 }
