@@ -327,6 +327,36 @@ function bindDialogEvents() {
   selectors.lightboxNext?.addEventListener('click', () => shiftLightboxImage(1));
 }
 
+function bindMotion() {
+  const revealSections = [...document.querySelectorAll('.reveal')];
+  if (revealSections.length === 0) {
+    return;
+  }
+
+  document.body.classList.add('motion-ready');
+
+  if (typeof IntersectionObserver === 'undefined') {
+    revealSections.forEach((section) => section.classList.add('is-visible'));
+    return;
+  }
+
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) {
+        return;
+      }
+
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, {
+    rootMargin: '0px 0px -12% 0px',
+    threshold: 0.12,
+  });
+
+  revealSections.forEach((section) => revealObserver.observe(section));
+}
+
 function init() {
   renderHeroMarquee();
   renderFilters();
@@ -334,6 +364,7 @@ function init() {
   renderSkills();
   renderDownloads();
   bindDialogEvents();
+  bindMotion();
 }
 
 if (typeof document !== 'undefined') {

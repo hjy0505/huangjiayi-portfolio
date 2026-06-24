@@ -126,6 +126,15 @@ test('app wires Task 4 project detail and lightbox behavior', () => {
   assert.doesNotMatch(app, /portfolio:open-project/);
 });
 
+test('app initializes reveal motion without hiding no-JS content', () => {
+  assert.match(app, /function bindMotion\(\)/);
+  assert.match(app, /IntersectionObserver/);
+  assert.match(app, /document\.body\.classList\.add\('motion-ready'\)/);
+  assert.match(app, /document\.querySelectorAll\('\.reveal'\)/);
+  assert.match(app, /classList\.add\('is-visible'\)/);
+  assert.match(app, /bindMotion\(\);/);
+});
+
 test('asset placeholder files exist', async () => {
   await access(new URL('../public/assets/documents/.gitkeep', import.meta.url));
   await access(new URL('../public/assets/projects/.gitkeep', import.meta.url));
