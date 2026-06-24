@@ -101,7 +101,7 @@ test('stylesheet includes responsive and reduced motion contracts', () => {
 });
 
 test('app bootstrap logs portfolio load message', () => {
-  assert.match(app, /console\.log\('Huang Jiayi portfolio app loaded'\);/);
+  assert.match(app, /console\.log\(`Loaded \$\{projects\.length} projects, \$\{categories\.length} categories, \$\{skills\.length} skills, and \$\{Object\.keys\(documents\)\.length} documents\.`\);/);
 });
 
 test('asset placeholder files exist', async () => {
