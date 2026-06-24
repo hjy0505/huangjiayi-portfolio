@@ -38,11 +38,11 @@ export const projects = [
     summary: '围绕咖啡品牌的识别、包装和传播触点建立温暖且有记忆点的视觉系统。',
     role: '品牌视觉设计',
     year: '2026',
-    cover: 'public/assets/projects/fanzai-coffee/cover.png',
+    cover: 'public/assets/projects/fanzai-coffee/cover.jpg',
     gallery: [
-      'public/assets/projects/fanzai-coffee/01.png',
-      'public/assets/projects/fanzai-coffee/02.png',
-      'public/assets/projects/fanzai-coffee/03.png',
+      'public/assets/projects/fanzai-coffee/01.jpg',
+      'public/assets/projects/fanzai-coffee/02.jpg',
+      'public/assets/projects/fanzai-coffee/03.jpg',
     ],
     tabs: {
       overview: ['定义品牌调性，建立能用于包装、海报和社媒传播的视觉语言。'],
@@ -62,11 +62,11 @@ export const projects = [
     summary: '以轻盈、清爽的品牌气质组织包装视觉和系列画面。',
     role: '视觉设计',
     year: '2026',
-    cover: 'public/assets/projects/qingyun/cover.png',
+    cover: 'public/assets/projects/qingyun/cover.jpg',
     gallery: [
-      'public/assets/projects/qingyun/01.png',
-      'public/assets/projects/qingyun/02.png',
-      'public/assets/projects/qingyun/03.png',
+      'public/assets/projects/qingyun/01.jpg',
+      'public/assets/projects/qingyun/02.jpg',
+      'public/assets/projects/qingyun/03.jpg',
     ],
     tabs: {
       overview: ['项目强调轻盈、自然和干净的视觉印象。'],
@@ -86,10 +86,10 @@ export const projects = [
     summary: '基于成熟品牌语境进行商业化视觉练习，强化版式和传播效率。',
     role: '视觉设计练习',
     year: '2026',
-    cover: 'public/assets/projects/three-squirrels/cover.png',
+    cover: 'public/assets/projects/three-squirrels/cover.jpg',
     gallery: [
-      'public/assets/projects/three-squirrels/01.png',
-      'public/assets/projects/three-squirrels/02.png',
+      'public/assets/projects/three-squirrels/01.jpg',
+      'public/assets/projects/three-squirrels/02.jpg',
     ],
     tabs: {
       overview: ['围绕商业品牌的识别资产进行促销和包装视觉表达。'],
@@ -109,11 +109,11 @@ export const projects = [
     summary: '展示商业海报、护肤品海报、美妆海报等版式与视觉表现能力。',
     role: '海报视觉设计',
     year: '2026',
-    cover: 'public/assets/projects/poster-series/cover.png',
+    cover: 'public/assets/projects/poster-series/cover.jpg',
     gallery: [
-      'public/assets/projects/poster-series/01.png',
-      'public/assets/projects/poster-series/02.png',
-      'public/assets/projects/poster-series/03.png',
+      'public/assets/projects/poster-series/01.jpg',
+      'public/assets/projects/poster-series/02.jpg',
+      'public/assets/projects/poster-series/03.jpg',
     ],
     tabs: {
       overview: ['通过不同主题海报展示画面组织、色彩和视觉冲击力。'],
@@ -133,10 +133,10 @@ export const projects = [
     summary: '将 AI 辅助生成用于视觉探索、氛围推演和商业画面方向验证。',
     role: 'AI 辅助视觉实践',
     year: '2026',
-    cover: 'public/assets/projects/ai-visual-practice/cover.png',
+    cover: 'public/assets/projects/ai-visual-practice/cover.jpg',
     gallery: [
-      'public/assets/projects/ai-visual-practice/01.png',
-      'public/assets/projects/ai-visual-practice/02.png',
+      'public/assets/projects/ai-visual-practice/01.jpg',
+      'public/assets/projects/ai-visual-practice/02.jpg',
     ],
     tabs: {
       overview: ['展示 AI 在视觉方向探索和画面气质验证中的辅助价值。'],
@@ -156,10 +156,10 @@ export const projects = [
     summary: '围绕品牌活动场景设计移动端 H5 视觉，兼顾识别度和页面节奏。',
     role: '活动视觉设计',
     year: '2026',
-    cover: 'public/assets/projects/wahaha-h5/cover.png',
+    cover: 'public/assets/projects/wahaha-h5/cover.jpg',
     gallery: [
-      'public/assets/projects/wahaha-h5/01.png',
-      'public/assets/projects/wahaha-h5/02.png',
+      'public/assets/projects/wahaha-h5/01.jpg',
+      'public/assets/projects/wahaha-h5/02.jpg',
     ],
     tabs: {
       overview: ['以移动端活动传播为目标，建立轻快、直接的品牌视觉页面。'],
@@ -179,10 +179,10 @@ export const projects = [
     summary: '补充展示造型、线条、构图和基础绘画能力，作为视觉设计能力的支撑。',
     role: '课程作业',
     year: '2026',
-    cover: 'public/assets/projects/drawing-coursework/cover.png',
+    cover: 'public/assets/projects/drawing-coursework/cover.jpg',
     gallery: [
-      'public/assets/projects/drawing-coursework/01.png',
-      'public/assets/projects/drawing-coursework/02.png',
+      'public/assets/projects/drawing-coursework/01.jpg',
+      'public/assets/projects/drawing-coursework/02.jpg',
     ],
     tabs: {
       overview: ['展示头像、纹样、树形和版面等基础手绘练习。'],
