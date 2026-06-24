@@ -104,9 +104,26 @@ test('app bootstrap logs portfolio load message', () => {
   assert.match(app, /console\.log\(`Loaded \$\{projects\.length} projects, \$\{categories\.length} categories, \$\{skills\.length} skills, and \$\{Object\.keys\(documents\)\.length} documents\.`\);/);
 });
 
-test('app exposes open project event contract for Task 3', () => {
-  assert.match(app, /portfolio:open-project/);
-  assert.match(app, /CustomEvent/);
+test('app wires Task 4 project detail and lightbox behavior', () => {
+  for (const selector of [
+    'projectDialog',
+    'projectDetail',
+    'closeDialog',
+    'lightbox',
+    'lightboxImage',
+    'closeLightbox',
+    'lightboxPrev',
+    'lightboxNext',
+  ]) {
+    assert.match(app, new RegExp(`${selector}: document\\.querySelector`), `missing ${selector} selector`);
+  }
+
+  for (const functionName of ['renderProjectDetail', 'openLightbox', 'bindDialogEvents']) {
+    assert.match(app, new RegExp(`function ${functionName}\\(`), `missing ${functionName}`);
+  }
+
+  assert.match(app, /showModal\(\)/);
+  assert.doesNotMatch(app, /portfolio:open-project/);
 });
 
 test('asset placeholder files exist', async () => {
