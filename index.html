@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="黄佳怡品牌视觉设计与视觉设计实习作品集">
+    <title>黄佳怡 | 品牌视觉设计作品集</title>
+    <link rel="stylesheet" href="src/styles.css">
+  </head>
+  <body>
+    <header class="site-header" aria-label="主导航">
+      <a class="brand" href="#home">Huang Jiayi</a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#works">Works</a>
+        <a href="#about">About</a>
+        <a href="#downloads">Resume</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="hero section reveal">
+        <div class="hero-copy">
+          <p class="eyebrow">Brand Visual Design Portfolio</p>
+          <h1>黄佳怡</h1>
+          <p class="lead">面向品牌视觉设计与视觉设计实习岗位的互动动态作品集。</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#works">查看精选项目</a>
+            <a class="button secondary" href="#downloads">下载作品集</a>
+          </div>
+        </div>
+        <div id="hero-marquee" class="hero-marquee" aria-label="精选作品封面"></div>
+      </section>
+
+      <section id="works" class="section works reveal" aria-labelledby="works-title">
+        <div class="section-heading">
+          <p class="eyebrow">Selected Works</p>
+          <h2 id="works-title">作品分类</h2>
+        </div>
+        <div id="category-filters" class="filter-row" aria-label="作品分类筛选"></div>
+        <div id="project-grid" class="project-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="about" class="section about reveal" aria-labelledby="about-title">
+        <div class="section-heading">
+          <p class="eyebrow">About</p>
+          <h2 id="about-title">关于我</h2>
+        </div>
+        <p>我关注品牌视觉、包装、海报版式和 AI 辅助视觉实践，希望用清晰的视觉系统解决商业表达问题。</p>
+        <div id="skill-tags" class="skill-tags" aria-label="技能标签"></div>
+      </section>
+
+      <section id="downloads" class="section downloads reveal" aria-labelledby="downloads-title">
+        <div class="section-heading">
+          <p class="eyebrow">Documents</p>
+          <h2 id="downloads-title">作品集与简历</h2>
+        </div>
+        <div id="download-links" class="download-links"></div>
+      </section>
+    </main>
+
+    <dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title">
+      <button class="icon-button close-dialog" type="button" aria-label="关闭项目详情">×</button>
+      <article id="project-detail" class="project-detail"></article>
+    </dialog>
+
+    <dialog id="lightbox" class="lightbox" aria-label="图片预览">
+      <button class="icon-button close-lightbox" type="button" aria-label="关闭图片预览">×</button>
+      <button class="icon-button lightbox-prev" type="button" aria-label="上一张图片">‹</button>
+      <img id="lightbox-image" alt="">
+      <button class="icon-button lightbox-next" type="button" aria-label="下一张图片">›</button>
+    </dialog>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
