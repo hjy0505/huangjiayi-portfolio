@@ -104,6 +104,11 @@ test('app bootstrap logs portfolio load message', () => {
   assert.match(app, /console\.log\(`Loaded \$\{projects\.length} projects, \$\{categories\.length} categories, \$\{skills\.length} skills, and \$\{Object\.keys\(documents\)\.length} documents\.`\);/);
 });
 
+test('app exposes open project event contract for Task 3', () => {
+  assert.match(app, /portfolio:open-project/);
+  assert.match(app, /CustomEvent/);
+});
+
 test('asset placeholder files exist', async () => {
   await access(new URL('../public/assets/documents/.gitkeep', import.meta.url));
   await access(new URL('../public/assets/projects/.gitkeep', import.meta.url));
