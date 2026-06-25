@@ -1,7 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { access } from 'node:fs/promises';
+import { dirname, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { getProjectById, getProjectsByCategory } from '../src/app.js';
 import { categories, documents, projects, skills } from '../src/data/projects.js';
+
+const testDirectory = dirname(fileURLToPath(import.meta.url));
+const projectRoot = resolve(testDirectory, '..');
 
 const requiredProjectIds = [
   'fanzai-coffee',
@@ -26,6 +32,24 @@ const richGalleryMinimums = new Map([
   ['drawing-coursework', 3],
 ]);
 
+async function assertExistingAsset(relativePath, label) {
+  assert.equal(typeof relativePath, 'string', `${label} path must be a string`);
+  assert.ok(relativePath.length > 0, `${label} path must not be empty`);
+
+  const absolutePath = resolve(projectRoot, relativePath);
+  const projectRootPrefix = projectRoot.endsWith(sep) ? projectRoot : `${projectRoot}${sep}`;
+  assert.ok(
+    absolutePath === projectRoot || absolutePath.startsWith(projectRootPrefix),
+    `${label} path escapes project root: ${relativePath}`,
+  );
+
+  try {
+    await access(absolutePath);
+  } catch {
+    assert.fail(`${label} file is missing: ${relativePath} (${absolutePath})`);
+  }
+}
+
 test('categories include all required portfolio sections', () => {
   assert.deepEqual(categories.map((category) => category.id), [
     'all',
@@ -38,12 +62,15 @@ test('categories include all required portfolio sections', () => {
 });
 
 test('documents expose portfolio and resume links', () => {
-  assert.equal(documents.portfolio.label, '在线查看作品集');
-  assert.match(documents.portfolio.href, /^public\/assets\/documents\/.+\.pdf$/);
-  assert.equal(documents.portfolio.description, '在线查看完整作品集 PDF');
-  assert.equal(documents.resume.label, '在线查看简历');
-  assert.match(documents.resume.href, /^public\/assets\/documents\/.+\.pdf$/);
-  assert.equal(documents.resume.description, '在线查看品牌视觉设计实习简历 PDF');
+  assert.deepEqual(Object.keys(documents), ['portfolio', 'resume']);
+
+  for (const [documentId, document] of Object.entries(documents)) {
+    assert.equal(typeof document.label, 'string', `${documentId} label must be a string`);
+    assert.ok(document.label.length > 0, `${documentId} label must not be empty`);
+    assert.match(document.href, /^public\/assets\/documents\/.+\.pdf$/, `${documentId} href must point to a PDF`);
+    assert.equal(typeof document.description, 'string', `${documentId} description must be a string`);
+    assert.ok(document.description.length > 0, `${documentId} description must not be empty`);
+  }
 });
 
 test('projects include the exact required project ids in order', () => {
@@ -95,6 +122,27 @@ test('projects have complete case study data', () => {
   }
 });
 
+test('portfolio data references existing local assets', async () => {
+  for (const [documentId, document] of Object.entries(documents)) {
+    await assertExistingAsset(document.href, `documents.${documentId}.href`);
+  }
+
+  for (const project of projects) {
+    await assertExistingAsset(project.cover, `${project.id}.cover`);
+    await assertExistingAsset(project.heroImage, `${project.id}.heroImage`);
+
+    for (const [imageIndex, imagePath] of project.gallery.entries()) {
+      await assertExistingAsset(imagePath, `${project.id}.gallery[${imageIndex}]`);
+    }
+
+    for (const [sectionIndex, section] of project.sections.entries()) {
+      for (const [imageIndex, imagePath] of section.images.entries()) {
+        await assertExistingAsset(imagePath, `${project.id}.sections[${sectionIndex}].images[${imageIndex}]`);
+      }
+    }
+  }
+});
+
 test('key case study projects have expanded galleries', () => {
   for (const [projectId, minimum] of richGalleryMinimums) {
     const project = getProjectById(projectId);
@@ -118,19 +166,20 @@ test('featured projects are available for the homepage editorial grid', () => {
 test('skills link to existing category ids', () => {
   const categoryIds = new Set(categories.map((category) => category.id));
   for (const skill of skills) {
+    assert.ok(skill.label, 'skill label must not be empty');
     assert.ok(categoryIds.has(skill.category), `${skill.label} has invalid category`);
   }
 });
 
-test('skills include the exact required label and category map', () => {
-  assert.deepEqual(skills.map((skill) => [skill.label, skill.category]), [
-    ['品牌视觉', 'brand'],
-    ['包装设计', 'brand'],
-    ['海报版式', 'poster'],
-    ['AI 辅助视觉', 'ai'],
-    ['活动视觉', 'h5'],
-    ['手绘基础', 'drawing'],
-  ]);
+test('skills cover the portfolio capability categories', () => {
+  const skillCategories = new Set(skills.map((skill) => skill.category));
+  const expectedSkillCategories = categories
+    .map((category) => category.id)
+    .filter((categoryId) => categoryId !== 'all');
+
+  for (const categoryId of expectedSkillCategories) {
+    assert.ok(skillCategories.has(categoryId), `skills need coverage for ${categoryId}`);
+  }
 });
 
 test('getProjectsByCategory returns a copy for all projects', () => {

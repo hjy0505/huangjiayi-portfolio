@@ -20,6 +20,32 @@ export function getProjectById(projectId) {
   return projects.find((project) => project.id === projectId);
 }
 
+function getCategoryLabel(categoryId) {
+  return categories.find((category) => category.id === categoryId)?.label ?? categoryId;
+}
+
+function getFeaturedProjects() {
+  return projects.filter((project) => project.featured).slice(0, 4);
+}
+
+function getNextProject(projectId) {
+  const projectIndex = projects.findIndex((project) => project.id === projectId);
+  if (projectIndex === -1) {
+    return undefined;
+  }
+
+  return projects[(projectIndex + 1) % projects.length];
+}
+
+function createImageElement(src, alt, loading = 'lazy') {
+  const image = document.createElement('img');
+  image.src = src;
+  image.alt = alt;
+  image.loading = loading;
+  image.decoding = 'async';
+  return image;
+}
+
 function getSelectors() {
   if (typeof document === 'undefined') {
     return {};
@@ -57,7 +83,7 @@ function renderHeroMarquee() {
     return;
   }
 
-  const featuredProjects = projects.slice(0, 4);
+  const featuredProjects = getFeaturedProjects();
   selectors.heroMarquee.replaceChildren(
     ...featuredProjects.map((project) => {
       const card = document.createElement('button');
@@ -65,7 +91,11 @@ function renderHeroMarquee() {
       card.className = 'marquee-card';
       card.dataset.projectId = project.id;
       card.setAttribute('aria-label', `View ${project.title}`);
-      card.innerHTML = `<img src="${project.cover}" alt="${project.title} cover">`;
+      card.innerHTML = `
+        <img src="${project.heroImage ?? project.cover}" alt="${project.title} cover">
+        <span class="marquee-card-index">${project.index}</span>
+        <span class="marquee-card-title">${project.title}</span>
+      `;
       card.addEventListener('click', () => openProject(project.id));
       return card;
     }),
@@ -106,10 +136,13 @@ function renderProjects() {
       card.dataset.projectId = project.id;
       card.innerHTML = `
         <figure>
-          <img src="${project.cover}" alt="${project.title} cover">
+          <img src="${project.cover}" alt="${project.title} cover" loading="lazy" decoding="async">
           <figcaption>
+            <span class="project-card-index">${project.index}</span>
+            <span class="project-card-meta">${getCategoryLabel(project.category)} / ${project.year}</span>
             <strong>${project.title}</strong>
-            <span>${project.tags.join(' / ')}</span>
+            <span>${project.summary}</span>
+            <small class="project-card-count">${project.gallery.length} images</small>
           </figcaption>
         </figure>
       `;
@@ -181,15 +214,95 @@ function shiftGalleryImage(step) {
   renderProjectDetail();
 }
 
+function renderInfoBar(project) {
+  const infoBar = document.createElement('dl');
+  infoBar.className = 'case-info-bar';
+
+  const items = [
+    ['类别', getCategoryLabel(project.category)],
+    ['角色', project.role],
+    ['输出', project.deliverables.join(' / ')],
+    ['图集', `${project.gallery.length} images`],
+  ];
+
+  infoBar.replaceChildren(
+    ...items.flatMap(([label, value]) => {
+      const term = createTextElement('dt', '', label);
+      const detail = createTextElement('dd', '', value);
+      return [term, detail];
+    }),
+  );
+
+  return infoBar;
+}
+
+function renderCaseStudySections(project) {
+  const wrapper = document.createElement('section');
+  wrapper.className = 'case-sections';
+  wrapper.setAttribute('aria-label', 'Case study sections');
+
+  wrapper.replaceChildren(
+    ...project.sections.map((section) => {
+      const sectionElement = document.createElement('article');
+      sectionElement.className = 'case-section';
+
+      const copy = document.createElement('div');
+      copy.className = 'case-section-copy';
+      copy.replaceChildren(
+        createTextElement('h3', '', section.title),
+        createTextElement('p', '', section.body),
+      );
+
+      const images = document.createElement('div');
+      images.className = 'case-section-images';
+      images.replaceChildren(
+        ...section.images.map((imagePath) => {
+          const imageIndex = project.gallery.indexOf(imagePath);
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'case-gallery-item';
+          button.setAttribute('aria-label', `Open ${section.title} image`);
+          button.append(createImageElement(imagePath, `${project.title} ${section.title}`));
+          button.addEventListener('click', () => openLightbox(Math.max(0, imageIndex)));
+          return button;
+        }),
+      );
+
+      sectionElement.replaceChildren(copy, images);
+      return sectionElement;
+    }),
+  );
+
+  return wrapper;
+}
+
+function renderGalleryGrid(project) {
+  const gallery = document.createElement('section');
+  gallery.className = `case-gallery-grid is-${project.galleryLayout}`;
+  gallery.setAttribute('aria-label', 'Project image gallery');
+
+  gallery.replaceChildren(
+    ...project.gallery.map((imagePath, imageIndex) => {
+      const galleryButton = document.createElement('button');
+      galleryButton.type = 'button';
+      galleryButton.className = 'case-gallery-item';
+      galleryButton.setAttribute('aria-label', `Open image ${imageIndex + 1} of ${project.gallery.length}`);
+      galleryButton.append(createImageElement(imagePath, `${project.title} image ${imageIndex + 1}`));
+      galleryButton.addEventListener('click', () => openLightbox(imageIndex));
+      return galleryButton;
+    }),
+  );
+
+  return gallery;
+}
+
 function renderProjectDetail() {
   const project = getActiveProject();
   if (!selectors.projectDetail || !project) {
     return;
   }
 
-  const activeImage = project.gallery[portfolioState.activeImageIndex] ?? project.gallery[0];
-  const header = document.createElement('header');
-  header.className = 'project-detail-header';
+  const nextProject = getNextProject(project.id);
 
   const meta = createTextElement('p', 'project-meta', `${project.role} / ${project.year}`);
   const title = createTextElement('h2', '', project.title);
@@ -201,31 +314,16 @@ function renderProjectDetail() {
   tags.replaceChildren(
     ...project.tags.map((tag) => createTextElement('li', '', tag)),
   );
-  header.replaceChildren(meta, title, summary, tags);
 
-  const gallery = document.createElement('section');
-  gallery.className = 'project-gallery';
-  gallery.setAttribute('aria-label', 'Project gallery');
-
-  const galleryButton = document.createElement('button');
-  galleryButton.type = 'button';
-  galleryButton.className = 'gallery-image-button';
-  galleryButton.setAttribute('aria-label', `Open image ${portfolioState.activeImageIndex + 1} of ${project.gallery.length}`);
-  const galleryImage = document.createElement('img');
-  galleryImage.src = activeImage;
-  galleryImage.alt = `${project.title} image ${portfolioState.activeImageIndex + 1}`;
-  galleryButton.append(galleryImage);
-  galleryButton.addEventListener('click', openLightbox);
-
-  const galleryControls = document.createElement('div');
-  galleryControls.className = 'gallery-controls';
-  const previousButton = createButton('<', 'icon-button', () => shiftGalleryImage(-1));
-  previousButton.setAttribute('aria-label', 'Previous project image');
-  const imageCounter = createTextElement('span', 'image-counter', `${portfolioState.activeImageIndex + 1} / ${project.gallery.length}`);
-  const nextButton = createButton('>', 'icon-button', () => shiftGalleryImage(1));
-  nextButton.setAttribute('aria-label', 'Next project image');
-  galleryControls.replaceChildren(previousButton, imageCounter, nextButton);
-  gallery.replaceChildren(galleryButton, galleryControls);
+  const hero = document.createElement('section');
+  hero.className = 'case-hero';
+  const heroCopy = document.createElement('div');
+  heroCopy.className = 'case-hero-copy';
+  heroCopy.replaceChildren(meta, title, summary, tags);
+  const heroMedia = document.createElement('div');
+  heroMedia.className = 'case-hero-media';
+  heroMedia.append(createImageElement(project.heroImage ?? project.cover, `${project.title} hero`, 'eager'));
+  hero.replaceChildren(heroCopy, heroMedia);
 
   const tabKeys = ['overview', 'process', 'outcome'];
   const tabLabels = {
@@ -275,7 +373,22 @@ function renderProjectDetail() {
     }),
   );
 
-  selectors.projectDetail.replaceChildren(header, gallery, tabs, panel, highlights);
+  const nextProjectButton = createButton(
+    `Next / ${nextProject?.title ?? projects[0].title}`,
+    'next-project-button',
+    () => openProject(nextProject?.id ?? projects[0].id),
+  );
+
+  selectors.projectDetail.replaceChildren(
+    hero,
+    renderInfoBar(project),
+    highlights,
+    tabs,
+    panel,
+    renderCaseStudySections(project),
+    renderGalleryGrid(project),
+    nextProjectButton,
+  );
 }
 
 export function openProject(projectId) {
@@ -295,12 +408,13 @@ export function openProject(projectId) {
   }
 }
 
-function openLightbox() {
+function openLightbox(imageIndex = portfolioState.activeImageIndex) {
   const project = getActiveProject();
   if (!project || !selectors.lightbox || !selectors.lightboxImage) {
     return;
   }
 
+  portfolioState.activeImageIndex = imageIndex;
   const activeImage = project.gallery[portfolioState.activeImageIndex] ?? project.gallery[0];
   selectors.lightboxImage.src = activeImage;
   selectors.lightboxImage.alt = `${project.title} image ${portfolioState.activeImageIndex + 1}`;

@@ -100,6 +100,27 @@ test('stylesheet includes responsive and reduced motion contracts', () => {
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)\s*{[\s\S]*?transition-duration:\s*1ms !important;/);
 });
 
+test('stylesheet includes editorial case study layout contracts', () => {
+  for (const selector of [
+    '.marquee-card-index',
+    '.marquee-card-title',
+    '.project-card-index',
+    '.project-card-meta',
+    '.project-card-count',
+    '.case-hero',
+    '.case-info-bar',
+    '.case-section',
+    '.case-gallery-grid',
+    '.case-gallery-item',
+    '.next-project-button',
+  ]) {
+    assert.match(css, new RegExp(selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), `missing ${selector}`);
+  }
+
+  assert.match(css, /@media \(max-width: 900px\)/);
+  assert.match(css, /@media \(max-width: 560px\)/);
+});
+
 test('app bootstrap logs portfolio load message', () => {
   assert.match(app, /console\.log\(`Loaded \$\{projects\.length} projects, \$\{categories\.length} categories, \$\{skills\.length} skills, and \$\{Object\.keys\(documents\)\.length} documents\.`\);/);
 });
@@ -124,6 +145,39 @@ test('app wires Task 4 project detail and lightbox behavior', () => {
 
   assert.match(app, /showModal\(\)/);
   assert.doesNotMatch(app, /portfolio:open-project/);
+});
+
+test('app renders editorial portfolio cards and case study detail sections', () => {
+  for (const functionName of [
+    'getCategoryLabel',
+    'getFeaturedProjects',
+    'getNextProject',
+    'renderInfoBar',
+    'renderCaseStudySections',
+    'renderGalleryGrid',
+  ]) {
+    assert.match(app, new RegExp(`function ${functionName}\\(`), `missing ${functionName}`);
+  }
+
+  for (const className of [
+    'project-card-index',
+    'project-card-meta',
+    'project-card-count',
+    'case-hero',
+    'case-info-bar',
+    'case-section',
+    'case-gallery-grid',
+    'case-gallery-item',
+    'next-project-button',
+  ]) {
+    assert.match(app, new RegExp(className), `app should render ${className}`);
+  }
+});
+
+test('lightbox can open any image from the gallery grid', () => {
+  assert.match(app, /function openLightbox\(imageIndex = portfolioState\.activeImageIndex\)/);
+  assert.match(app, /portfolioState\.activeImageIndex = imageIndex/);
+  assert.match(app, /galleryButton\.addEventListener\('click', \(\) => openLightbox\(imageIndex\)\)/);
 });
 
 test('app initializes reveal motion without hiding no-JS content', () => {
