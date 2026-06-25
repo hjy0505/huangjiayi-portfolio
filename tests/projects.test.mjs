@@ -151,6 +151,15 @@ test('key case study projects have expanded galleries', () => {
   }
 });
 
+test('quansheng baiyu project uses the correct Chinese brand name', () => {
+  const project = getProjectById('quansheng-baiyu');
+
+  assert.equal(project.title, '泉生白玉品牌包装视觉');
+  assert.match(project.summary, /泉生/);
+  assert.doesNotMatch(project.title, /泉笙/);
+  assert.doesNotMatch(project.summary, /泉笙/);
+});
+
 test('featured projects are available for the homepage editorial grid', () => {
   const featuredProjects = projects.filter((project) => project.featured);
 

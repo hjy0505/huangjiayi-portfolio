@@ -86,10 +86,10 @@ export const projects = [
     id: 'quansheng-baiyu',
     index: '02',
     featured: true,
-    title: '泉笙白玉品牌包装视觉',
+    title: '泉生白玉品牌包装视觉',
     category: 'brand',
     tags: ['品牌包装', '东方气质', '商业延展'],
-    summary: '以“白玉”意象为核心，为泉笙建立清透、温润且具礼赠感的包装视觉系统，覆盖主视觉、包装和传播页面。',
+    summary: '以“白玉”意象为核心，为泉生建立清透、温润且具礼赠感的包装视觉系统，覆盖主视觉、包装和传播页面。',
     role: '品牌包装视觉设计',
     year: '2026',
     cover: 'public/assets/projects/quansheng-baiyu/case-01.jpg',
@@ -118,7 +118,7 @@ export const projects = [
     sections: [
       {
         title: '品牌气质',
-        body: '泉笙白玉的视觉方向以清透、克制、温润为核心，用更轻的版式和更细的纹理表达东方感。',
+        body: '泉生白玉的视觉方向以清透、克制、温润为核心，用更轻的版式和更细的纹理表达东方感。',
         images: [
           'public/assets/projects/quansheng-baiyu/case-01.jpg',
           'public/assets/projects/quansheng-baiyu/case-02.jpg',
